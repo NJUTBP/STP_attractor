@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# Generated simulation results and figures. Keep the bundled source data.
+/results/
+/outputs/
+/make_figures/output/
+/make_figures/output_replay/
+/make_suppfigures/output/
+/make_suppfigures/output_replay/
+
+Thumbs.db
+.DS_Store

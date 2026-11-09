@@ -66,3 +66,7 @@ The tests cover route-specific synaptic updates, checkpoint continuation, activi
 | `tests/` | Model and analysis tests |
 
 Repository: https://github.com/NJUTBP/STP_attractor
+
+## License
+
+This project is licensed under the MIT License. See [LICENSE](LICENSE).

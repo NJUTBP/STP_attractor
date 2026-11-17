@@ -66,7 +66,7 @@ SUPP_CAPTIONS = {
     7: (
         'Fig. S7. Profile-snapshot set (16 trials; two shift directions averaged within trial). (a)–(c) '
         'Angular displacement from the pre-shift position of the E-neuron activity center φ_s, effective '
-        'synaptic reference ψ_eff, facilitation-profile center ψ_u and depletion-profile center ψ_D after an activity-only '
+        'synaptic reference ψ_eff, facilitation-trace center ψ_u and depletion-trace center ψ_D after an activity-only '
         'shift in the full model at 22.5° (a), the output-only model at 11.25° (b) and the release-only '
         'model at 11.25° (c); lower strips, δ_eff = d_ax(φ_s, ψ_eff). Lines, means; shading, pointwise '
         '95% bootstrap CIs for φ_s, ψ_eff and δ_eff. The full model at 11.25° is shown in Fig. 4(c) of '

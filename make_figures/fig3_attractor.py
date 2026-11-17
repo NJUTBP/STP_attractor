@@ -261,7 +261,7 @@ def draw_figure(d):
         Line2D([], [], color=ACT, ls='-', lw=1.6, solid_capstyle='butt',
                label=r'E-neuron activity center $\varphi_s$'),
         Line2D([], [], color=FAC, ls='--', lw=1.35,
-               label='Facilitation-profile center ' + vg.psi('u')),
+               label='Facilitation-trace center ' + vg.psi('u')),
     ]
     vg.fig_legend(L, traj_handles, X0 + 1.5 * W + G, YB + HB + 4.3, loc='center', ncol=2,
                   columnspacing=1.6, handlelength=2.2)

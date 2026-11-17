@@ -30,8 +30,8 @@ MODEL_KEY = {'dynamic': 'full', 'u_output_only': 'output', 'u_release_only': 're
 KIN_STYLE = [
     ('x', 'activity', r'E-neuron activity center $\varphi_s$'),
     ('psi_eff', 'drive', 'Effective synaptic reference ' + vg.psi(r'\mathrm{eff}')),
-    ('psi_u', 'u', 'Facilitation-profile center ' + vg.psi('u')),
-    ('psi_D', 'resource', 'Depletion-profile center ' + vg.psi('D')),
+    ('psi_u', 'u', 'Facilitation-trace center ' + vg.psi('u')),
+    ('psi_D', 'resource', 'Depletion-trace center ' + vg.psi('D')),
 ]
 
 CAPTION = SUPP_CAPTIONS[7]

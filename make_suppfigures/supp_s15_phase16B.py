@@ -93,7 +93,7 @@ def _kinematics(ax, bands, cond, delta, ylabel=False, ax_sub=None):
            ylim=(-.06 * delta, max(1.12 * delta, max(tops) + .04 * delta)),
            yticks=[0, 5, 10, 15, 20, 25] if delta > 15 else [0, 3, 6, 9, 12], xlabel='Time after shift (s)')
     if ylabel:
-        ax.set_ylabel('Angular displacement from\npre-shift position (°)' if ax_sub is not None else 'Angular displacement from pre-shift position (°)')
+        ax.set_ylabel('Displacement from\nunshifted trajectory (°)' if ax_sub is not None else 'Displacement from unshifted trajectory (°)')
     vg.g_ticks(ax, 'xy')
     if ax_sub is not None:
         vg.hide_x(ax)

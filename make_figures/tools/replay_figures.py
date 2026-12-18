@@ -1,4 +1,4 @@
-"""Re-render main Figs. 1-4 from their exported source data.
+"""Re-render main Figs. 1-5 from their exported source data.
 
 Usage from the repository root:
     python make_figures/tools/replay_figures.py --source make_figures/source_data --output output_main --figures 3 4
@@ -14,7 +14,7 @@ BASE = Path(__file__).resolve().parents[1]
 if str(BASE) not in sys.path:
     sys.path.insert(0, str(BASE))
 
-MODULES = {'1': 'fig1_model', '2': 'fig2_theta', '3': 'fig3_attractor', '4': 'fig4_synthesis'}
+MODULES = {'1': 'fig1_model', '2': 'fig2_theta', '3': 'fig3_attractor', '4': 'fig4_synthesis', '5': 'fig5_robustness'}
 
 
 def replay(number, source, output, window, tiff):

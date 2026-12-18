@@ -340,7 +340,7 @@ def _panel_d(ax, d, markers=True, ax_sub=None):
     ax.axhline(11.25, ls=':', lw=vg.LW['ref'], color=MID, zorder=0)
     vg.right_tag(ax, 11.25, r'$|\Delta\theta|$')
     ax.set(xlim=(0, 2.5), xticks=[0, .5, 1, 1.5, 2, 2.5], ylim=(-.6, 12.6), yticks=[0, 3, 6, 9, 12],
-           xlabel='Time after shift (s)', ylabel='Angular displacement from\npre-shift position (°)' if ax_sub is not None else 'Angular displacement from pre-shift position (°)')
+           xlabel='Time after shift (s)', ylabel='Displacement from\nunshifted trajectory (°)' if ax_sub is not None else 'Displacement from unshifted trajectory (°)')
     ax.legend(handles=handles, loc='lower right', ncol=1, handlelength=2.4, labelspacing=.25, borderaxespad=.3)
     vg.g_ticks(ax, 'xy')
     if ax_sub is not None:

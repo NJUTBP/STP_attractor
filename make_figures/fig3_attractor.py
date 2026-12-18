@@ -227,7 +227,7 @@ def draw_figure(d):
         ax.set_yticklabels([BAR_LABEL[v] for v in ('activity', 'facilitation', 'depletion')] if col == 0 else [])
         ax.tick_params(axis='y', length=0)
         vg.g_ticks(ax, 'x')
-        ax.text(0., 1.04, 'Pre-shift ', transform=ax.get_xaxis_transform(), ha='right', va='bottom',
+        ax.text(0., 1.04, 'Unshifted ', transform=ax.get_xaxis_transform(), ha='right', va='bottom',
                 fontsize=vg.FS['note'], color=MID)
         ax.text(DELTA, 1.04, r' $|\Delta\theta|$', transform=ax.get_xaxis_transform(), ha='left', va='bottom',
                 fontsize=vg.FS['note'], color=MID)
@@ -247,16 +247,16 @@ def draw_figure(d):
         bx.set(xlim=(0, 2), ylim=(-1.2, 13.2), xticks=[0, .5, 1, 1.5, 2], yticks=[0, 4, 8, 12])
         vg.g_ticks(bx, 'xy')
         if col == 0:
-            bx.set_ylabel('Angular displacement from\npre-shift position (°)')
+            bx.set_ylabel('Displacement from\nunshifted trajectory (°)')
         else:                           # shared y scale: ticks kept, numbers only once
             bx.tick_params(axis='y', labelleft=False)
         if col == 0:                    # direct reference-line labels
             note = dict(fontsize=vg.FS['note'], va='center')
             bx.text(1.97, DELTA + .78, r'$|\Delta\theta|$', color=MID, ha='right', **note)
-            bx.text(1.97, .75, 'Pre-shift position', color=MID, ha='right', **note)
+            bx.text(1.97, .75, 'Unshifted trajectory', color=MID, ha='right', **note)
         if col == 1:
             bx.set_xlabel('Time after shift (s)')
-    L.text(X0 + 1.5 * W + G, YT - 6.4, 'Angular position relative to pre-shift position (°)', ha='center', va='center')
+    L.text(X0 + 1.5 * W + G, YT - 6.4, 'Angular position relative to unshifted bump (°)', ha='center', va='center')
     traj_handles = [
         Line2D([], [], color=ACT, ls='-', lw=1.6, solid_capstyle='butt',
                label=r'E-neuron activity center $\varphi_s$'),

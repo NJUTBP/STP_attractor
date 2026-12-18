@@ -1,0 +1,20 @@
+{
+  "lambda_o": 1.0,
+  "lambda_r": 1.0,
+  "mode": "D",
+  "target": 57.680158,
+  "k_frozen": 1.0,
+  "measured_at_frozen": 57.68015761844535,
+  "rel_error": 6.615007004821183e-09,
+  "within_2pct_gate": true,
+  "converged": true,
+  "history": [
+    {
+      "wave": 1,
+      "k": 1.0,
+      "measured": 57.68015761844535,
+      "target": 57.680158,
+      "rel_error": 6.615007004821183e-09
+    }
+  ]
+}

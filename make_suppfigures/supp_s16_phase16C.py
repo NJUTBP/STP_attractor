@@ -202,19 +202,73 @@ def _window_panel(ax, curves):
     vg.g_ticks(ax, 'y')
 
 
+def _time_lag_msd(ax, lag_df):
+    for noise, encn, alpha, lw in [(30., NOISE[30.], 0.72, 1.0), (60., NOISE[60.], 1.0, 1.3)]:
+        gf = lag_df[(lag_df.condition == 'dynamic') & np.isclose(lag_df.noise_pa, noise)].sort_values('tau_s')
+        gs = lag_df[(lag_df.condition == 'static_gain') & np.isclose(lag_df.noise_pa, noise)].sort_values('tau_s')
+        ax.plot(gf.tau_s, gf.lag_msd_mean_deg2, color=FULL['color'], ls='-', alpha=alpha, lw=lw,
+                label=f'Full ({int(noise)} pA)')
+        ax.plot(gs.tau_s, gs.lag_msd_mean_deg2, color=STATIC['color'], ls=':', alpha=alpha, lw=lw,
+                label=f'Static ({int(noise)} pA)')
+    ax.set(xlim=(0, 5), xticks=[0, 1, 2, 3, 4, 5], ylim=(0, 255), yticks=[0, 80, 160, 240],
+           xlabel=r'Time lag $\tau$ (s)', ylabel=r'Time-lag MSD (deg$^2$)')
+    vg.interval_bar(ax, 1.5, 4.0, '1.5–4 s', color=MID, offset_mm=1.1)
+    ax.legend(loc='upper left', fontsize=6.5, handlelength=1.8, labelspacing=0.18)
+    vg.g_ticks(ax, 'xy')
+
+
+def _paired_diffusivity_contrasts(ax, fit_df):
+    vg.zero_line(ax)
+    specs = [
+        ('time_lag_msd_post1s', 'lag_msd_deg2', 'lag_short_0p04_0p30s', 'Short lag (0.04–0.3 s)', 's', 'white', -0.18),
+        ('time_lag_msd_post1s', 'lag_msd_deg2', 'lag_long_1p5_4p0s', 'Long lag (1.5–4 s)', '^', FULL['color'], 0.0),
+        ('snap_s_20ms', 'var_centered_deg2', 'primary_2_8s', 'Centered $V(t)$ (2–8 s)', 'o', FULL['color'], 0.18),
+    ]
+    for rd, est, win, lbl, mk, mfc, dx in specs:
+        xs, ys, ylo, yhi = [], [], [], []
+        for idx_n, noise in enumerate((30., 60.)):
+            row = fit_df[(fit_df.readout == rd) & (fit_df.estimator == est) & (fit_df.window_label == win)
+                         & np.isclose(fit_df.noise_pa, noise)
+                         & (fit_df.metric == 'Delta_D_static_minus_full')].iloc[0]
+            xs.append(idx_n + dx)
+            ys.append(row.point_estimate)
+            ylo.append(row.point_estimate - row.ci_low)
+            yhi.append(row.ci_high - row.point_estimate)
+        ax.errorbar(xs, ys, yerr=[ylo, yhi], ls='none', marker=mk, ms=4.2, color=FULL['color'],
+                    mfc=mfc, mec=FULL['color'], mew=0.85, elinewidth=0.95, capsize=1.8, label=lbl, zorder=3)
+    ax.set_xticks([0, 1], ['30', '60'])
+    ax.set(xlim=(-0.48, 1.48), ylim=(-10.5, 30.5), yticks=[-10, 0, 10, 20, 30],
+           xlabel=r'Noise amplitude $\sigma_\eta$ (pA)',
+           ylabel=r'$D_\mathrm{static} - D_\mathrm{full}$ (deg$^2$ s$^{-1}$)')
+    vg.categorical(ax)
+    ax.legend(loc='upper left', fontsize=6.4, handletextpad=0.3, labelspacing=0.18)
+    vg.g_ticks(ax, 'y')
+
+
 def draw_figure(d):
-    """S7: 2 x 2 grid, noise amplitude sigma_eta in each label row, closed axes."""
-    L = vg.Layout(104)
+    """Extended Fig. S8: 3 x 2 grid adding stationary time-lag MSD (e) and paired diffusivity contrasts (f)."""
+    from pathlib import Path
+    here_sd = Path(__file__).resolve().parent / 'source_data'
+    lag_df = pd.read_csv(here_sd / 'RevS8E_lag_msd_curves.csv')
+    fit_df = pd.read_csv(here_sd / 'RevS8F_diffusion_fits_and_contrasts.csv')
+
+    L = vg.Layout(152.0)
     fig = L.fig
-    X, W, H = (18., 101.), 64., 33.
-    YT, YB = 61., 12.
-    axa = L.axes(X[0], YT, W, H); _delta_eff(axa, d['curves'], 30., ylabel=True)
-    axb = L.axes(X[1], YT, W, H); _delta_eff(axb, d['curves'], 60.)
-    axc = L.axes(X[0], YB, W, H); _absolute_msd(axc, d['curves'], 30., ylabel=True, legend=True)
-    axd = L.axes(X[1], YB, W, H); _absolute_msd(axd, d['curves'], 60.)
-    for (k, x, y0, noise) in (('a', X[0], YT, 30), ('b', X[1], YT, 60), ('c', X[0], YB, 30), ('d', X[1], YB, 60)):
+    X, W, H = (18., 101.), 64., 32.5
+    Y1, Y2, Y3 = 108.5, 60.0, 11.5
+    axa = L.axes(X[0], Y1, W, H); _delta_eff(axa, d['curves'], 30., ylabel=True)
+    axb = L.axes(X[1], Y1, W, H); _delta_eff(axb, d['curves'], 60.)
+    axc = L.axes(X[0], Y2, W, H); _absolute_msd(axc, d['curves'], 30., ylabel=True, legend=True)
+    vg.interval_bar(axc, 2.0, 8.0, '2–8 s', color=MID, offset_mm=1.1)
+    axd = L.axes(X[1], Y2, W, H); _absolute_msd(axd, d['curves'], 60.)
+    vg.interval_bar(axd, 2.0, 8.0, '2–8 s', color=MID, offset_mm=1.1)
+    axe = L.axes(X[0], Y3, W, H); _time_lag_msd(axe, lag_df)
+    axf = L.axes(X[1], Y3, W, H); _paired_diffusivity_contrasts(axf, fit_df)
+    for (k, x, y0, noise) in (('a', X[0], Y1, 30), ('b', X[1], Y1, 60), ('c', X[0], Y2, 30), ('d', X[1], Y2, 60)):
         L.letter(x - 16.5 if k in 'ac' else x - 15., y0 + H + 3.2, k, va='center')
         L.text(x + .3, y0 + H + 3.2, r'$\sigma_\eta$ = ' + f'{noise} pA', ha='left', va='center')
+    L.letter(X[0] - 16.5, Y3 + H + 3.8, 'e', va='center')
+    L.letter(X[1] - 15.0, Y3 + H + 3.8, 'f', va='center')
     return fig
 
 

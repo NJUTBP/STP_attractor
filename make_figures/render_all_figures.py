@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Render main-text Figures 1-4 and Supplementary Figures S1-S10.
+"""Render main-text Figures 1-5 and Supplementary Figures S1-S12.
 
 All inputs are pre-computed source tables stored inside make_figures/source_data,
 make_figures/source_data_fig1_noise90, make_suppfigures/source_data, and
@@ -19,8 +19,8 @@ import subprocess
 import sys
 import tempfile
 
-N_SUPP = 10
-FIGURE_NAMES = [f'Figure{i}_final' for i in range(1, 5)] + [f'FigS{i}_final' for i in range(1, N_SUPP + 1)]
+N_SUPP = 12
+FIGURE_NAMES = [f'Figure{i}_final' for i in range(1, 6)] + [f'FigS{i}_final' for i in range(1, N_SUPP + 1)]
 ROOT = Path(__file__).resolve().parent.parent
 MAIN = ROOT / 'make_figures'
 SI = ROOT / 'make_suppfigures'
@@ -103,16 +103,16 @@ def main(argv=None):
              '--mechanism-source', str(src_s),
              '--output', str(main_out), '--layout', 'balanced'], MAIN)
         if fig3_source is None:
-            run('Main Fig. 3 and Fig. 4',
+            run('Main Fig. 3, Fig. 4, and Fig. 5',
                 [sys.executable, str(MAIN / 'tools' / 'replay_figures.py'),
-                 '--source', str(src_m), '--output', str(main_out), '--figures', '3', '4'], MAIN)
+                 '--source', str(src_m), '--output', str(main_out), '--figures', '3', '4', '5'], MAIN)
         else:
             run('Main Fig. 3',
                 [sys.executable, str(MAIN / 'tools' / 'replay_figures.py'),
                  '--source', str(fig3_source), '--output', str(main_out), '--figures', '3'], MAIN)
-            run('Main Fig. 4',
+            run('Main Fig. 4 and Fig. 5',
                 [sys.executable, str(MAIN / 'tools' / 'replay_figures.py'),
-                 '--source', str(src_m), '--output', str(main_out), '--figures', '4'], MAIN)
+                 '--source', str(src_m), '--output', str(main_out), '--figures', '4', '5'], MAIN)
         run(f'Supplementary Fig. S1–S{N_SUPP}',
             [sys.executable, str(SI / 'tools' / 'replay_supplementary_figures.py'),
              '--source', str(src_s), '--output', str(si_out), '--figures',
@@ -123,6 +123,7 @@ def main(argv=None):
             'Figure2_final': (main_out, 'Figure2_final'),
             'Figure3_final': (main_out, 'Fig3_Attractor_state_surgery'),
             'Figure4_final': (main_out, 'Fig4_Output_route_on_rewritten_reference'),
+            'Figure5_final': (main_out, 'Fig5_Continuous_routes_and_target_heterogeneity'),
             'FigS1_final': (si_out, 'FigS1_oscillation_diagnostics'),
             'FigS2_final': (si_out, 'FigS2_frozen_profile_control'),
             'FigS3_final': (si_out, 'FigS3_route_decomposition_frequency'),
@@ -133,6 +134,8 @@ def main(argv=None):
             'FigS8_final': (si_out, 'FigS8_relative_coordinate_noise'),
             'FigS9_final': (si_out, 'FigS9_noise_robustness'),
             'FigS10_final': (si_out, 'FigS10_efficacy_statistics'),
+            'FigS11_final': (si_out, 'FigS11_route_and_target_mechanisms'),
+            'FigS12_final': (si_out, 'FigS12_velocity_driven_navigation'),
         }
 
         output.mkdir(parents=True, exist_ok=True)

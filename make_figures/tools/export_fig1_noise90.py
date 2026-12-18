@@ -254,7 +254,7 @@ def axial_difference(angles, center_deg):
 def descriptive_diagnostics(raw: dict, seed: int) -> dict:
     """Diagnostics for *visual selection*, not a new quantitative paper endpoint.
 
-    No numeric cutoff is used to select a trial. Reviewer inspects the contact
+    No numeric cutoff is used to select a trial. The user inspects the contact
     sheet and later the full figure, with the seed fixed across all its panels.
     """
     st = np.asarray(raw['spike_times_e_ms'], float)

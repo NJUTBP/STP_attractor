@@ -1,0 +1,6 @@
+delta_shift_deg,contrast,point_estimate,ci_low,ci_high,n_trials
+0.0,Delta_f_route_separation_hz,4.60205078125,4.55322265625,4.65087890625,16
+1.0,Delta_f_route_separation_hz,4.84619140625,4.8095703125,4.8828125,16
+-1.0,Delta_f_route_separation_hz,4.79736328125,4.74853515625,4.84619140625,16
+4.0,Delta_f_route_separation_hz,4.40673828125,4.296875,4.5166015625,16
+-4.0,Delta_f_route_separation_hz,4.38232421875,4.26025390625,4.50439453125,16

@@ -77,11 +77,8 @@ def _contrast_forest(ax, contrasts):
         for k, name in enumerate(names):
             r = q.loc[name]
             y = yy[k] + offset
-            primary = delta == 11.25 and name in {'PRIMARY_carrier_u', 'PRIMARY_route_output_vs_release'}
-            if primary:
-                color, marker, face, lw, ms = vg.MODELS['full']['color'], 'D', vg.MODELS['full']['color'], 1.4, 5.0
-            elif delta == 11.25:
-                color, marker, face, lw, ms = '#4D4D4D', 'o', '#4D4D4D', 1.0, 4.6
+            if delta == 11.25:
+                color, marker, face, lw, ms = vg.MODELS['full']['color'], 'o', vg.MODELS['full']['color'], 1.2, 4.6
             else:
                 color, marker, face, lw, ms = '#7A7A7A', 's', 'white', 1.0, 4.6
             m = float(r.R2s_difference)
@@ -97,11 +94,10 @@ def _contrast_forest(ax, contrasts):
     vg.g_ticks(ax, 'x')
     vg.closed(ax)
     handles = [
-        Line2D([], [], color=vg.MODELS['full']['color'], marker='D', ls='', ms=5.0, label='11.25° primary'),
-        Line2D([], [], color='#4D4D4D', marker='o', ls='', ms=4.6, label='11.25° supporting'),
-        Line2D([], [], color='#7A7A7A', marker='s', mfc='white', ls='', ms=4.6, label='22.5° supporting'),
+        Line2D([], [], color=vg.MODELS['full']['color'], marker='o', ls='', ms=4.6, label='11.25° shift'),
+        Line2D([], [], color='#7A7A7A', marker='s', mfc='white', ls='', ms=4.6, label='22.5° shift'),
     ]
-    ax.legend(handles=handles, loc='lower left', bbox_to_anchor=(0., 1.02), ncol=3, handlelength=1.0,
+    ax.legend(handles=handles, loc='lower left', bbox_to_anchor=(0., 1.02), ncol=2, handlelength=1.0,
               columnspacing=1.6, borderaxespad=0.)
 
 

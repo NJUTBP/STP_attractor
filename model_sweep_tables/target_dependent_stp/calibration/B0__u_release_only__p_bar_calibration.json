@@ -1,0 +1,28 @@
+{
+  "regime": "B0",
+  "condition": "u_release_only",
+  "mode": "p_bar",
+  "target_A": 0.7042313040351903,
+  "target_B": 0.7042313040351903,
+  "param_A_frozen": 2.1329119922475366,
+  "param_B_frozen": 2.1329119922475366,
+  "val_A_frozen": 0.7042868062333427,
+  "val_B_frozen": 0.7042868062333426,
+  "rel_err_A": 7.881245527485176e-05,
+  "rel_err_B": 7.88124552746941e-05,
+  "max_rel_err": 7.881245527485176e-05,
+  "within_2pct_gate": true,
+  "converged": true,
+  "history": [
+    {
+      "wave": 1,
+      "param_A": 2.1329119922475366,
+      "param_B": 2.1329119922475366,
+      "val_A": 0.7042868062333427,
+      "val_B": 0.7042868062333426,
+      "rel_err_A": 7.881245527485176e-05,
+      "rel_err_B": 7.88124552746941e-05,
+      "max_rel_err": 7.881245527485176e-05
+    }
+  ]
+}

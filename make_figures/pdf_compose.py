@@ -112,8 +112,8 @@ def overlay(base_pdf, art_pdf, rect_mm, out_pdf, clip_pt=None):
         s = min(rw / aw, rh / ah)
         tx = x0 + (rw - aw * s) / 2.0 - float(art_page.mediabox.left) * s
         ty = y0 + (rh - ah * s) / 2.0 - float(art_page.mediabox.bottom) * s
-        page.merge_transformed_page(art_page, Transformation().scale(s, s).translate(tx, ty))
         writer.add_page(page)
+        writer.pages[0].merge_transformed_page(art_page, Transformation().scale(s, s).translate(tx, ty))
         with open(out_pdf, 'wb') as f:
             writer.write(f)
         return 'pypdf'

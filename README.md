@@ -1,72 +1,97 @@
 # STP_attractor
 
-Code and figure source data accompanying the manuscript *Dual Routes of Synaptic Facilitation Regulate Theta Oscillations and Transient Bump Correction*.
+Simulation, analysis, and figure-reproduction code accompanying the manuscript:
 
-The model separates the output and release routes of short-term synaptic facilitation at excitatory-to-inhibitory synapses in a spiking continuous-attractor network. This repository contains simulation configurations, analysis code, tests, and the source data used to redraw the manuscript figures.
+> **Dual Routes of Synaptic Facilitation Regulate Theta Oscillations and Transient Bump Correction**
+> Boyuan Li, Ruizhi Xiao, Jian Zhang, Wei Wang*, and Feng Liu*
 
-## Setup
+This repository implements a spiking excitatory–inhibitory (E–I) continuous-attractor ring network with Tsodyks–Markram short-term synaptic plasticity (STP) at E→I synapses, separating the postsynaptic efficacy scaling (**output route**) and spike-driven resource depletion (**release route**) of synaptic facilitation. It includes all network simulation protocols, mathematical and numerical invariant tests, and bundled source tables required to reproduce main-text **Figures 1–5** and **Supplementary Figures S1–S12** in one command.
 
-Use Python 3.11. From the repository root, install the tested package versions:
+## 1. Environment Setup
+
+Python 3.10+ (tested with Python 3.11) is recommended. From the repository root:
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-The code was checked with Python 3.11.5. PyMuPDF is used to compose the supplied vector schematic PDFs with the plotted panels.
+## 2. One-Click Figure Reproduction
 
-## Reproduce the figures
-
-```bash
-python make_figures/render_all_figures.py
-```
-
-This command redraws main-text Figures 1-4 and Supplementary Figures S1-S10 from the bundled source data, without running new network simulations. It writes 14 PDFs and 14 PNGs to `outputs/figures/`.
-
-To choose another output folder:
+To regenerate all **5 main-text figures** (`Figure1_final`–`Figure5_final`) and **12 supplementary figures** (`FigS1_final`–`FigS12_final`) as vector PDFs and 600-dpi PNGs from the bundled source tables without launching multi-hour network simulations:
 
 ```bash
-python make_figures/render_all_figures.py --output outputs/manuscript_figures
+# Linux / macOS
+./run_all_figures.sh
+
+# Windows
+RUN_ALL_FIGURES.bat
+
+# Or directly via Python (custom output directory optional)
+python make_figures/render_all_figures.py --output outputs/figures
 ```
 
-To redraw selected figures from the repository root, use the main-text or supplementary replay script. Their default output folders are `make_figures/output_replay/` and `make_suppfigures/output_replay/`, respectively.
+To redraw individual main-text or supplementary figures selectively:
 
 ```bash
-python make_figures/tools/replay_figures.py --figures 3
-python make_suppfigures/tools/replay_supplementary_figures.py --figures 7
+python make_figures/tools/replay_figures.py --figures 3 4 5 --output outputs/replay_main
+python make_suppfigures/tools/replay_supplementary_figures.py --figures 7 8 11 12 --output outputs/replay_supp
 ```
 
-The renderer uses `make_figures/source_data_fig1_noise90/` for Figure 1 by default. Other inputs are in `make_figures/source_data/`, `make_suppfigures/source_data/`, and `make_suppfigures/bundled_data/phase16/`. Some source files retain historical figure numbers; the renderer maps them to the manuscript's current numbering.
+## 3. Running Simulations and Unit Tests
 
-## Simulations and tests
+Run the full unit, protocol-invariant, and figure-panel test suite:
 
-Run a short simulation to check the model installation:
+```bash
+python run_all_tests.py
+# or simply:
+python -m pytest
+```
+
+Run a quick single-trial smoke simulation to verify the installation:
 
 ```bash
 python scripts/run_single.py --config config/smoke.toml --condition dynamic --seed 0 --output results/smoke_run.npz
 ```
 
-Run the existing model, analysis, and plotting tests:
+Run extended simulation protocols (each script supports `--help` and resumable trial-level checkpointing):
 
 ```bash
-python -m pytest tests revision_r1 make_figures/tests -q
+# Graded route attenuation (Sec. 3.5, Sec. S12, Fig. 5a-c, Fig. S11a-b, Table S4)
+python protocols/graded_routes/run_graded_routes.py --workers 16
+
+# Target-dependent STP across two inhibitory subpopulations (Sec. 3.5, Sec. S13, Fig. 5d-f, Fig. S11c-d, Table S5)
+python protocols/target_dependent_stp/run_target_dependent_stp.py --workers 16
+
+# Driven bump motion under signed I->E kernel shifts (Sec. 3.6, Sec. S14, Fig. S12, Table S6)
+python protocols/driven_motion/run_driven_motion.py --workers 16
+
+# Finite-time apparent diffusivity and stationary time-lag MSD diagnostics (Sec. 3.4, Sec. S7, Fig. S8)
+python protocols/diffusion_analysis/plot_diffusion_diagnostics.py --output-dir outputs/diffusion_diagnostics
+
+# Baseline utilization U sweep, contribution-matched controls, and fixed-release networks (Secs. 3.2, S9-S11)
+python protocols/utilization_sweep/run_u_sweep.py --plan
+python protocols/contribution_matched/run_contribution_matched.py --help
+python protocols/release_fraction/run_release_fraction.py --plan
 ```
 
-The tests cover route-specific synaptic updates, checkpoint continuation, activity and synaptic-state shifts, analysis methods, and figure panels. The smoke configuration is a small installation check; manuscript experiment configurations are stored in `config/` and alongside the corresponding experiment modules. Individual scripts expose their options through `--help`.
+## 4. Repository Structure
 
-## Repository contents
+| Directory | Description |
+| :--- | :--- |
+| `model/` | Spiking LIF E–I ring network, periodic Gaussian connectivity, Tsodyks–Markram STP dynamics, and state-shift operators |
+| `config/` | TOML parameter configurations (`phase4_causal.toml` reference point, parameter-grid configs, `smoke.toml`) and typed schema |
+| `experiment/`, `scripts/` | Route-isolation, frozen-profile, parameter-sweep, and selective state-displacement simulation protocols |
+| `phase16/` | Facilitation-profile clamping, effective synaptic reference ($\psi_{\mathrm{eff}}$) kinematics, and two-variable reduced dynamics (Sec. 3.4) |
+| `protocols/` | Extended circuit and control protocols: `graded_routes/`, `target_dependent_stp/`, `driven_motion/`, `diffusion_analysis/`, `contribution_matched/`, `utilization_sweep/`, `efficacy_stats/`, `release_fraction/`, `release_reduction/`, `noisy_rhythm/`, and `verification/` |
+| `analysis/`, `plot/`, `io_utils/`, `utils/` | Spectral/PSD theta analysis, axial population-vector readout, paired bootstrap statistics, and file I/O helpers |
+| `make_figures/` | Publication figure scripts for **Figures 1–5**, vector circuit schematics (`assets/`), and figure source tables (`source_data/`) |
+| `make_suppfigures/` | Publication figure scripts for **Supplementary Figures S1–S12** and bundled source tables (`source_data/`, `bundled_data/`) |
+| `model_sweep_tables/` | Pre-computed parameter-sweep and extended-protocol summary tables (CSV/JSON) |
+| `outputs/figures/` | Pre-rendered PDF and PNG files for Figures 1–5 and Supplementary Figures S1–S12 |
+| `tests/` | Core network, connectivity, STP route, clamping, and statistical unit tests (executed together with `protocols/` and `make_figures/tests/` via `pytest`) |
 
-| Directory | Contents |
-| --- | --- |
-| `model/`, `config/` | Network model, synaptic dynamics, and experiment parameters |
-| `experiment/`, `scripts/`, `phase16/` | Simulation and intervention protocols |
-| `revision_r1/` | Additional route controls, sensitivity analyses, and efficacy statistics |
-| `analysis/`, `plot/`, `io_utils/`, `utils/` | Analysis, plotting, and supporting utilities |
-| `make_figures/`, `make_suppfigures/` | Manuscript figure scripts, vector schematics, and figure source data |
-| `model_sweep_tables/` | Archived parameter-sweep summary tables |
-| `tests/` | Model and analysis tests |
-
-Repository: https://github.com/NJUTBP/STP_attractor
+Repository URL: https://github.com/NJUTBP/STP_attractor
 
 ## License
 
-This project is licensed under the MIT License. See [LICENSE](LICENSE).
+This project is released under the MIT License. See [LICENSE](LICENSE) for details.

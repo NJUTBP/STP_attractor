@@ -1,0 +1,79 @@
+{
+  "d0_passed": true,
+  "final_common_magnitudes_deg": [
+    1.0,
+    4.0
+  ],
+  "frozen_static_d0_velocity_deg_s": {
+    "0": 0.0,
+    "1": 11.013372806601728,
+    "-1": -11.013372806601728,
+    "4": 34.180637944717944,
+    "-4": -34.180637944717944
+  },
+  "full_static_selection": {
+    "zero_drive_ok": true,
+    "valid_mags_full_static": [
+      1.0,
+      2.0,
+      4.0,
+      8.0
+    ],
+    "candidate_mags": [
+      1.0,
+      4.0
+    ],
+    "mag_diagnostics": [
+      {
+        "mag_deg": 0.5,
+        "dynamic_vp": 2.163121426270598,
+        "dynamic_vm": -1.0716897639168035,
+        "dynamic_loc_fail": 0.0,
+        "static_gain_vp": 5.0153042242708405,
+        "static_gain_vm": -5.888672747003178,
+        "static_gain_loc_fail": 0.0,
+        "valid_full_static": false
+      },
+      {
+        "mag_deg": 1.0,
+        "dynamic_vp": 4.242924478813496,
+        "dynamic_vm": -3.858894072228514,
+        "dynamic_loc_fail": 0.0,
+        "static_gain_vp": 11.131032199168477,
+        "static_gain_vm": -10.89571341403498,
+        "static_gain_loc_fail": 0.0,
+        "valid_full_static": true
+      },
+      {
+        "mag_deg": 2.0,
+        "dynamic_vp": 8.607187398853714,
+        "dynamic_vm": -8.92021027901349,
+        "dynamic_loc_fail": 0.0,
+        "static_gain_vp": 19.474940603710273,
+        "static_gain_vm": -19.46496157397965,
+        "static_gain_loc_fail": 0.0,
+        "valid_full_static": true
+      },
+      {
+        "mag_deg": 4.0,
+        "dynamic_vp": 19.701687320439056,
+        "dynamic_vm": -20.17873452322325,
+        "dynamic_loc_fail": 0.0,
+        "static_gain_vp": 34.02459970893394,
+        "static_gain_vm": -34.33667618050195,
+        "static_gain_loc_fail": 0.0,
+        "valid_full_static": true
+      },
+      {
+        "mag_deg": 8.0,
+        "dynamic_vp": 42.07442924987164,
+        "dynamic_vm": -41.82888625254643,
+        "dynamic_loc_fail": 0.0,
+        "static_gain_vp": 65.2931680780274,
+        "static_gain_vm": -64.70545457311952,
+        "static_gain_loc_fail": 0.0,
+        "valid_full_static": true
+      }
+    ]
+  }
+}

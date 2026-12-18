@@ -1,0 +1,28 @@
+{
+  "regime": "B2",
+  "condition": "dynamic",
+  "mode": "D",
+  "target_A": 1.0,
+  "target_B": 1.0,
+  "param_A_frozen": 1.0,
+  "param_B_frozen": 1.0,
+  "val_A_frozen": 56.73804659509547,
+  "val_B_frozen": 23.42353664779725,
+  "rel_err_A": 55.73804659509547,
+  "rel_err_B": 22.42353664779725,
+  "max_rel_err": 55.73804659509547,
+  "within_2pct_gate": false,
+  "converged": true,
+  "history": [
+    {
+      "wave": 1,
+      "param_A": 1.0,
+      "param_B": 1.0,
+      "val_A": 56.73804659509547,
+      "val_B": 23.42353664779725,
+      "rel_err_A": 55.73804659509547,
+      "rel_err_B": 22.42353664779725,
+      "max_rel_err": 55.73804659509547
+    }
+  ]
+}

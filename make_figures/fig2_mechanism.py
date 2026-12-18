@@ -14,7 +14,7 @@ anything is drawn:
     (the same checks tools/replay_supplementary_figures.py applied to S11).
 No simulation is run and no table is written.
 
-Drawing.  A verbatim port of supp_rev_s11 (_panel_c -> panel_drive_kernel, _panel_a -> panel_fixed_release,
+Drawing.  A verbatim port of supp_s11_route_and_target_mechanisms (_panel_c -> panel_drive_kernel, _panel_a -> panel_fixed_release,
 _panel_b -> panel_fixed_point): colours, limits, legends and tick formats are unchanged; the tau_r = 80 ms
 marker is set to a downward triangle ('v') and marker sizes in panels (e) and (f) are enlarged so that the
 three tau_r series ('o', 's', 'v') are clearly legible and visually distinct from one another and from the

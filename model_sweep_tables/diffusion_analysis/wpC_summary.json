@@ -1,0 +1,71 @@
+{
+  "timestamp_utc": "2026-12-16T10:30:28Z",
+  "bootstrap_repeats": 10000,
+  "module_C": {
+    "n_branches": 128,
+    "n_seeds": 16,
+    "localization_failures": 0,
+    "primary_2_8s_30pA": {
+      "D_full": {
+        "point_estimate": 3.3307413126955905,
+        "ci_low": 0.5817808049421507,
+        "ci_high": 6.420167115391946,
+        "r2": 0.9677031216264539
+      },
+      "D_static": {
+        "point_estimate": 1.9780390399161607,
+        "ci_low": 0.1327408417508015,
+        "ci_high": 3.8677849487154123,
+        "r2": 0.8805367915300554
+      },
+      "Delta_D_static_minus_full": {
+        "point_estimate": -1.3527022727794298,
+        "ci_low": -4.719036577419695,
+        "ci_high": 1.7940105876905859,
+        "r2": NaN
+      },
+      "Ratio_D_full_over_static": {
+        "point_estimate": 1.6838602502187034,
+        "ci_low": 0.2810729143386034,
+        "ci_high": 9.369991673579463,
+        "r2": NaN
+      }
+    },
+    "primary_2_8s_60pA": {
+      "D_full": {
+        "point_estimate": 14.065135478311806,
+        "ci_low": 4.044492754121882,
+        "ci_high": 24.915502376758905,
+        "r2": 0.9315212657986234
+      },
+      "D_static": {
+        "point_estimate": 24.540372152290775,
+        "ci_low": 11.149077592157262,
+        "ci_high": 39.901759053308396,
+        "r2": 0.9279203156707185
+      },
+      "Delta_D_static_minus_full": {
+        "point_estimate": 10.47523667397897,
+        "ci_low": -7.811291450678773,
+        "ci_high": 29.369962892829832,
+        "r2": NaN
+      },
+      "Ratio_D_full_over_static": {
+        "point_estimate": 0.5731427132004135,
+        "ci_low": 0.14776595355192668,
+        "ci_high": 1.5840659033149778,
+        "r2": NaN
+      }
+    },
+    "interaction_DeltaD60_minus_DeltaD30": {
+      "point_estimate": 11.8279389467584,
+      "ci_low": -7.762676590337913,
+      "ci_high": 32.26971534432134
+    }
+  },
+  "phase13_bridge": {
+    "available": true,
+    "static_folder_used": "dynamic_static",
+    "n_fit_rows": 36
+  }
+}

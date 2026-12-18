@@ -1,4 +1,4 @@
-"""Re-render Supplementary Figs. S1-S10 from archived source tables.
+"""Re-render Supplementary Figs. S1-S12 from archived source tables.
 
 Usage from the repository root:
     python make_suppfigures/tools/replay_supplementary_figures.py --source make_suppfigures/source_data --output output_supp
@@ -29,16 +29,18 @@ MODULES = {
     1: 'supp_s2_phase6',
     2: 'supp_s3_phase7',
     3: 'supp_s6_phase10',
-    4: 'supp_rev_s9_parameter_sensitivity',
+    4: 'supp_s4_parameter_sensitivity',
     5: 'supp_s12_phase15',
     6: 'supp_s14_phase16A',
     7: 'supp_s15_phase16B',
     8: 'supp_s16_phase16C',
     9: 'supp_s9_phase13',
-    10: 'supp_rev_s10_efficacy_statistics',
+    10: 'supp_s10_efficacy_statistics',
+    11: 'supp_s11_route_and_target_mechanisms',
+    12: 'supp_s12_driven_bump_motion',
 }
 PHASE16 = {6, 7, 8}
-REVISION = {4, 10}
+REVISION = {4, 10, 11, 12}
 
 # Archived files read by each replayed figure: {figure_number: {file: key in the drawing dictionary}}.
 READ = {
@@ -92,18 +94,18 @@ def replay_revision(n, mod, source, store):
         if not path.is_file():
             raise SystemExit(f'S{n}: missing {path}.')
         d[key] = pd.read_csv(path)
-        store.record(path, 'revision source data')
+        store.record(path, 'archived source data')
         files.append(name)
     optional = getattr(mod, 'REPLAY_OPTIONAL', {})
     present = [name for name in optional if (source / name).is_file()]
     for name, key in optional.items():
         if name in present:
             d[key] = pd.read_csv(source / name)
-            store.record(source / name, 'revision source data')
+            store.record(source / name, 'archived source data')
             files.append(name)
         else:
             d[key] = None
-    return d, files, 'drawn from revision source data'
+    return d, files, 'drawn from archived source data'
 
 
 def rebuild_phase16(n, mod, source, tmp, store):

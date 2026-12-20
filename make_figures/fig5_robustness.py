@@ -1,12 +1,12 @@
 """Figure 5: route-specific frequency control and transient bump correction
-under continuous route modulation and target-subpopulation STP heterogeneity.
+under graded route attenuation and target-subpopulation STP heterogeneity.
 
 Zero duplicate schematics: every panel presents distinct quantitative simulation or mechanism data
 using the frozen manuscript visual grammar (174-mm Layout -> 146.5-mm print width).
 
-  (a) Dominant frequency across continuous route modulation (lambda_o, lambda_r in [0, 1]) + D-matched controls;
+  (a) Dominant frequency across coupling strengths (lambda_o, lambda_r in [0, 1]) + D-matched controls;
   (b) Normalized within-cycle E->I synaptic drive waveforms G(phi)/<G>, showing why lambda_r governs frequency;
-  (c) Positional restoration F_rest(2 s) across continuous route modulation;
+  (c) Positional restoration F_rest(2 s) across coupling strengths;
   (d) Single-synapse 10-pulse cycle-integrated NMDA contribution C_n/C_1 at 6.45 Hz across facilitating vs depressing targets;
   (e) Dominant frequency across target-dependent STP conditions (+ D_g-matched controls);
   (f) Positional restoration F_rest(2 s) across target-dependent STP conditions.
@@ -88,13 +88,13 @@ def draw_figure(d):
         return (
             [h_lo, h_lr, h_55],
             [
-                r'Vary $\lambda_\mathrm{o}$ ($\lambda_\mathrm{r}=1$)',
-                r'Vary $\lambda_\mathrm{r}$ ($\lambda_\mathrm{o}=1$)',
+                r'Output coupling ($\lambda_\mathrm{r}=1$)',
+                r'Release coupling ($\lambda_\mathrm{o}=1$)',
                 '$(0.5, 0.5)$',
             ],
         )
 
-    # --- (a) Dominant frequency vs route modulation strength ---
+    # --- (a) Dominant frequency vs coupling strength ---
     axa = L.axes(X[0], YT, W, H)
     axa.errorbar(
         sub_lo['lambda_o'], sub_lo['mean_freq_hz'],
@@ -111,17 +111,18 @@ def draw_figure(d):
     d_lr = df_aux[(df_aux['regime'] == 'D_matched') & np.isclose(df_aux['lambda_r'], 0.5)].iloc[0]
     axa.plot(0.5, d_lo['mean_freq_hz'], marker='^', ls='none', ms=4.6, color=C_OUT, mfc='white', mew=0.95, zorder=5)
     axa.plot(0.5, d_lr['mean_freq_hz'], marker='s', ls='none', ms=4.3, color=C_REL, mfc='white', mew=0.95, zorder=5)
-    axa.set(xlim=(-0.06, 1.06), xticks=[0, 0.25, 0.5, 0.75, 1], ylim=(3.8, 13.2), yticks=[4, 6, 8, 10, 12],
-            xlabel=r'Modulation strength $\lambda_\mathrm{o}$ or $\lambda_\mathrm{r}$',
+    axa.set(xlim=(-0.06, 1.06), xticks=[0, 0.25, 0.5, 0.75, 1], ylim=(3.8, 13.6), yticks=[4, 6, 8, 10, 12],
+            xlabel=r'Coupling strength ($\lambda_\mathrm{o}$ or $\lambda_\mathrm{r}$)',
             ylabel='Dominant frequency (Hz)')
     vg.g_ticks(axa, 'xy')
     ha, la = _route_handles()
     h_dm_o = Line2D([0], [0], marker='^', ls='none', color=C_OUT, mfc='white', mew=0.90, ms=3.7)
     h_dm_r = Line2D([0], [0], marker='s', ls='none', color=C_REL, mfc='white', mew=0.90, ms=3.5)
     ha.append((h_dm_o, h_dm_r))
-    la.append(r'$\mathcal{D}$-matched ($0.5$)')
-    axa.legend(ha, la, loc='upper right', fontsize=6.2, handlelength=2.15, handletextpad=0.45,
-               labelspacing=0.36, handler_map={tuple: HandlerTuple(ndivide=None, pad=0.45)})
+    la.append(r'$\mathcal{D}$-matched ($\lambda_\mathrm{o}/\lambda_\mathrm{r}=0.5$)')
+    axa.legend(ha, la, loc='upper right', bbox_to_anchor=(1.03, 1.04), borderaxespad=0.0,
+               fontsize=6.0, handlelength=2.0, handletextpad=0.40,
+               labelspacing=0.32, handler_map={tuple: HandlerTuple(ndivide=None, pad=0.45)})
 
     # --- (b) Normalized within-cycle E->I drive waveform G(phi)/<G> ---
     axb = L.axes(X[1], YT, W, H)
@@ -141,7 +142,7 @@ def draw_figure(d):
     vg.g_ticks(axb, 'xy')
     axb.legend(loc='upper right', fontsize=6.1, handlelength=1.85, handletextpad=0.45, labelspacing=0.28)
 
-    # --- (c) Positional restoration F_rest(2 s) vs route modulation strength ---
+    # --- (c) Positional restoration F_rest(2 s) vs coupling strength ---
     axc = L.axes(X[2], YT, W, H)
     vg.zero_line(axc)
     axc.errorbar(
@@ -155,12 +156,13 @@ def draw_figure(d):
         color=C_REL, marker='s', ms=4.0, lw=1.2, ls=LS_DASHDOT, capsize=1.8, zorder=3
     )
     axc.plot(0.5, c55['mean_F_2s'], marker='D', ls='none', ms=4.1, color=C_FULL, mfc='white', mew=0.95, zorder=5)
-    axc.set(xlim=(-0.06, 1.06), xticks=[0, 0.25, 0.5, 0.75, 1], ylim=(-0.16, 0.42), yticks=[-0.1, 0, 0.1, 0.2, 0.3, 0.4],
-            xlabel=r'Modulation strength $\lambda_\mathrm{o}$ or $\lambda_\mathrm{r}$',
+    axc.set(xlim=(-0.06, 1.06), xticks=[0, 0.25, 0.5, 0.75, 1], ylim=(-0.185, 0.42), yticks=[-0.1, 0, 0.1, 0.2, 0.3, 0.4],
+            xlabel=r'Coupling strength ($\lambda_\mathrm{o}$ or $\lambda_\mathrm{r}$)',
             ylabel=r'$F_\mathrm{rest}$(2 s)')
     vg.g_ticks(axc, 'xy')
     hc, lc = _route_handles()
-    axc.legend(hc, lc, loc='lower right', fontsize=6.3, handlelength=2.15, handletextpad=0.45, labelspacing=0.36)
+    axc.legend(hc, lc, loc='lower right', bbox_to_anchor=(1.03, 0.0), borderaxespad=0.0,
+               fontsize=6.0, handlelength=2.0, handletextpad=0.40, labelspacing=0.32)
 
     # --- (d) Single-synapse 6.45 Hz cycle-integrated NMDA contribution C_n / C_1 ---
     axd = L.axes(X[0], YB, W, H)
